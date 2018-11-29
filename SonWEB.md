@@ -1,0 +1,1 @@
+Moves to [TasmoAdmin](https://github.com/arendst/Sonoff-Tasmota/wiki/TasmoAdmin)
