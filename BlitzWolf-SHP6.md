@@ -15,20 +15,28 @@ Remove one screw on the back of the device. **PH1** screwdriver required.
 [[/images/BlitzWolf-SHP6/BW-SHP6-02.jpg|One PH1 Screw]]
 
 ### Step 3
-Undo 2 screws. **PH1** screwdriver required. Disconnect antenna.
+Undo 2 screws. **PH1** screwdriver required.
+Disconnect antenna.
 
-[[/images/BlitzWolf-SHP6/BW-SHP6-02.jpg|One PH1 Screw]]
+[[/images/BlitzWolf-SHP6/BW-SHP6-03.jpg|Two PH1 Screw and antenna]]
 
 ### Step 4
 Solder cables to the ESP Pins.
 
+[[/images/BlitzWolf-SHP6/BW-SHP6-04.jpg|Solder points]]
+
 ### Step 5
 Connect serial adapter and make a shortwire between Pin IO0 and GND during startup (for entering flashmode).
+[[/images/BlitzWolf-SHP6/BW-SHP6-05.jpg|Soldered cables]]
 
 ### Step 6
 Flash Tasmota.
 
-### Home Assistant configuration 
+## Other photos
+
+
+
+## Home Assistant configuration 
 
 configuration.yaml
 ```
