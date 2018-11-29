@@ -12,8 +12,12 @@ Please see the [Hardware Preparation](https://github.com/arendst/Sonoff-Tasmota/
 ### Step 2
 Remove one screw on the back of the device. **PH1** screwdriver required.
 
+[[/images/BlitzWolf-SHP6/BW-SHP6-02.jpg|One PH1 Screw]]
+
 ### Step 3
-Undo 2 screws. **PH1** screwdriver required.
+Undo 2 screws. **PH1** screwdriver required. Disconnect antenna.
+
+[[/images/BlitzWolf-SHP6/BW-SHP6-02.jpg|One PH1 Screw]]
 
 ### Step 4
 Solder cables to the ESP Pins.
