@@ -21,8 +21,9 @@ Disconnect antenna.
 [[/images/BlitzWolf-SHP6/BW-SHP6-03.jpg|Two PH1 Screws and antenna]]
 
 ### Step 4
-Remove PCB from casing for easier soldering.
-_Don't loose metal tube_
+Carefully remove PCB from casing for easier soldering.
+* Don't stress antenna cable too much.
+* Don't lose metal tube.
 
 ### Step 5
 Solder cables to the ESP Pins.
