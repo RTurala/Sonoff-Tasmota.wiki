@@ -1,55 +1,29 @@
 [[/images/BlitzWolf-SHP6/BW-SHP6-01.jpg|BlitzWolf SHP6]]
 
-* Product Page: [https://www.blitzwolf.com/Wifi-Smart-Socket-EU-p-244.html](https://www.blitzwolf.com/Wifi-Smart-Socket-EU-p-244.html)
+* Product page: [BlitzWolf® BW-SHP6 - 2300W EU WIFI Smart Socket](https://www.blitzwolf.com/2300W-EU-WIFI-Smart-Socket-p-300.html)
 
 ## Serial Connection
 
 Please see the [Hardware Preparation](https://github.com/arendst/Sonoff-Tasmota/wiki/Hardware-Preparation) page for general instructions.
 
-### Step 1.
+### Step 1
+**Disconnect device from power source!**
 
-Be sure it is **NOT** plugged in!
-Remove the 4 triangle screws. Triangular 2.3mm Screwdriver required!
-![Triangle screws](https://user-images.githubusercontent.com/25499089/43945385-354fab6c-9c82-11e8-9d13-d405102a96bd.png)
+### Step 2
+Remove one screw on the back of the device. **PH1** screwdriver required.
 
-### Step 2.
-Solder cables to the ESP Pins
-![ESP Pins](https://user-images.githubusercontent.com/25499089/43945384-3534d26a-9c82-11e8-8a46-95bb2a82ee65.png)
-![soldered cables](https://user-images.githubusercontent.com/25499089/43945387-358d35c2-9c82-11e8-8031-27754090e50c.jpg)
-### Step 3.
-Connect serial adapter and make a shortwire between Pin IO0 and GND during startup.
-(For entering flashmode)
-RX and TX must be crossed.
-![shortwire during startup](https://user-images.githubusercontent.com/25499089/43945386-356ba65a-9c82-11e8-808d-6f00a9520092.jpg)
+### Step 3
+Undo 2 screws. **PH1** screwdriver required.
 
-### Step 4.
-Flash Tasmota
+### Step 4
+Solder cables to the ESP Pins.
 
-### OpenHab configuration
+### Step 5
+Connect serial adapter and make a shortwire between Pin IO0 and GND during startup (for entering flashmode).
 
-sonoff.items:
-```
-Switch BlitzwoIFSHP2 "Switch"  { mqtt=">[broker:cmnd/BlitzwoIFSHP2/POWER:command:*:default],<[broker:stat/BlitzwoIFSHP2/POWER:state:default]" }
-Number Power_Total "Total: [%.3f kWh]"  { mqtt="<[broker:tele/BlitzwoIFSHP2/SENSOR:state:JSONPATH($.ENERGY.Total)]" }
-Number Power_Today "Today: [%.3f kWh]"  { mqtt="<[broker:tele/BlitzwoIFSHP2/SENSOR:state:JSONPATH($.ENERGY.Today)]" }
-Number Power_Yesterday "Yesterday: [%.3f kWh]"  { mqtt="<[broker:tele/BlitzwoIFSHP2/SENSOR:state:JSONPATH($.ENERGY.Yesterday)]" }
-Number Power "Power: [%.1f Watt]"  { mqtt="<[broker:tele/BlitzwoIFSHP2/SENSOR:state:JSONPATH($.ENERGY.Power)]" }
-Number Voltage "Voltage: [%.0f V]"  { mqtt="<[broker:tele/BlitzwoIFSHP2/SENSOR:state:JSONPATH($.ENERGY.Voltage)]" }
-Number Current "Current: [%.3f A]"  { mqtt="<[broker:tele/BlitzwoIFSHP2/SENSOR:state:JSONPATH($.ENERGY.Current)]" }
-Number Factor "Factor: [%.2f]"  { mqtt="<[broker:tele/BlitzwoIFSHP2/SENSOR:state:JSONPATH($.ENERGY.Factor)]" }
-```
+### Step 6
+Flash Tasmota.
 
-default.sitemap:
-```
-Switch item=BlitzwoIFSHP2 label="BlitzWoIF SHP2" icon="socket" mappings=[OFF="Off",ON="On"]		
-Text item=Power label="Power: [%.1f Watt]" icon="energy"
-Text item=Voltage label="Voltage: [%.0f V]" icon="energy"
-Text item=Current label="Current: [%.3f A]" icon="energy"
-Text item=Factor label="Factor: [%.2f]" icon="energy"
-Text item=Power_Total label="Power Total: [%.3f kWh]" icon="energy"
-Text item=Power_Today label="Power Today: [%.3f kWh]" icon="energy"
-Text item=iPower_Yesterday label="Power Yesterday: [%.3f kWh]" icon="energy"
-```
 ### Home Assistant configuration 
 
 configuration.yaml
@@ -94,9 +68,3 @@ sensor:
     state_topic: "tele/blitzwolf/SENSOR"
     value_template: '{{ value_json["ENERGY"]["Factor"] }}'
 ```
-
-## Known Issue
-There is a [newer hardware revision (v2.3)](https://github.com/arendst/Sonoff-Tasmota/issues/4303) which is **currently** not supported out of the box. It is flashable but not working correctly. 
-Should be fixed: See #4297 and latest development release. 
-UPDATE: Configuring the module as _Teckin_ instead of _BlitzWolf SHP2_ works for this hardware revision. => this document needs to be updated with the alternative board + wiring (from issue #4303) . 
-See also https://github.com/arendst/Sonoff-Tasmota/wiki/Gosund-SP1
